@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Happy Thanksgiving - Dallas Rugs</title>
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { margin: 0; overflow-x: hidden; }
+    .petal {
+      position: absolute;
+      pointer-events: none;
+      animation: fall linear infinite;
+      z-index: 1;
+    }
+    @keyframes fall {
+      0%   { transform: translateY(-100px) rotate(0deg); opacity: 0; }
+      10%  { opacity: 1; }
+      90%  { opacity: 1; }
+      100% { transform: translateY(calc(100vh + 100px)) rotate(720deg); opacity: 0; }
+    }
+    .ink-signature {
+      font-family: 'Cedarville Cursive', cursive;
+      color: #1e3a8a;
+      font-size: 3.2rem;
+    }
+  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Cedarville+Cursive&family=Great+Vibes&display=swap" rel="stylesheet">
+</head>
+<body class="relative min-h-screen bg-gradient-to-b from-amber-50 via-orange-50 to-rose-50">
+
+  <div id="petals"></div>
+
+  <div class="flex flex-col justify-center min-h-screen px-6 py-12">
+    <div class="max-w-5xl mx-auto w-full relative z-10">
+
+      <div class="flex flex-col sm:flex-row justify-between items-center mb-12">
+        <div class="flex items-center gap-6">
+          <img src="https://i.postimg.cc/GH9DDBXB/Dallas-Rugs-Logo.png" alt="Dallas Rugs" class="h-20 rounded-xl shadow-lg"/>
+          <div>
+            <h1 class="text-3xl font-bold text-amber-900">Dallas Rugs</h1>
+            <p class="text-sm text-amber-700">your only rug source with many resources.™</p>
+          </div>
+        </div>
+        <div class="mt-4 sm:mt-0 text-center sm:text-right">
+          <p class="text-amber-800 font-medium">November 2025</p>
+          <!-- Yeh wali line change ki hai bhai -->
+          <a href="https://www.dallasrugs.com/" target="_blank" 
+             class="inline-block mt-3 px-8 py-3 bg-amber-700 hover:bg-amber-800 text-white rounded-full font-medium transition shadow-lg">
+            Visit Website
+          </a>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-10">
+        <div class="bg-white/90 backdrop-blur-xl shadow-2xl rounded-3xl p-12 border border-amber-100">
+          <h2 class="text-6xl md:text-7xl font-bold text-amber-900 leading-none mb-6">Happy Thanksgiving</h2>
+          <p class="text-xl text-slate-700 leading-relaxed mb-8">
+            To you and your family — with heartfelt gratitude from all of us at <strong>Dallas Rugs</strong>.
+          </p>
+          <blockquote class="text-lg italic text-slate-600 border-l-4 border-amber-600 pl-6 py-2">
+            "Thanksgiving is a reminder of all the warmth and beauty we get to share — thank you for being part of our story."
+          </blockquote>
+          <div class="mt-10 flex justify-center items-center gap-6">
+            <div class="h-px bg-gradient-to-r from-transparent via-amber-500 to-transparent flex-1"></div>
+            <span class="text-4xl animate-pulse">✦</span>
+            <div class="h-px bg-gradient-to-l from-transparent via-amber-500 to-transparent flex-1"></div>
+          </div>
+        </div>
+
+        <div class="bg-white/85 backdrop-blur-xl shadow-2xl rounded-3xl p-12 border border-amber-100 flex flex-col justify-between">
+          <div>
+            <h3 class="text-3xl font-serif text-amber-900 mb-6">A note from our family to yours</h3>
+            <p class="text-lg text-slate-700 leading-relaxed mb-5">
+              This Thanksgiving, we pause to give thanks — for our talented makers, our trusted partners, and most of all, for wonderful clients like you.
+            </p>
+            <p class="text-lg text-slate-700 leading-relaxed">
+              Your support allows us to keep doing what we love: bringing beauty, warmth, and comfort into homes across Dallas and beyond. May your holiday be filled with love, laughter, delicious food… and of course, a beautiful rug underfoot.
+            </p>
+          </div>
+          <div class="mt-12 text-right">
+            <p class="ink-signature leading-tight">
+              with deepest gratitude,<br>
+              the Dallas Rugs Family
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <footer class="mt-16 text-center text-slate-600 text-sm">
+        © 2025 Dallas Rugs. All rights reserved. • Privacy • Contact
+      </footer>
+    </div>
+  </div>
+
+  <!-- Falling petals (60 pieces – bohot clearly dikhte hain) -->
+  <script>
+    const petalContainer = document.getElementById('petals');
+    const petals = ['🌹','🍂','✦','❀','✻','🥀','✧','❦'];
+
+    for(let i = 0; i < 60; i++) {
+      setTimeout(() => {
+        const p = document.createElement('div');
+        p.className = 'petal';
+        p.innerHTML = petals[Math.floor(Math.random() * petals.length)];
+        p.style.left = Math.random() * 100 + '%';
+        p.style.fontSize = Math.random() * 30 + 20 + 'px';
+        p.style.color = ['#f59e0b','#dc2626','#ca8a04','#991b1b','#f97316'][Math.floor(Math.random()*5)];
+        p.style.animationDuration = Math.random() * 12 + 10 + 's';
+        p.style.animationDelay = Math.random() * 5 + 's';
+        petalContainer.appendChild(p);
+        setTimeout(() => p.remove(), 25000);
+      }, i * 200);
+    }
+  </script>
+</body>
+</html>
